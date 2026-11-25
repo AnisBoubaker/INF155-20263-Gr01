@@ -1,0 +1,34 @@
+//
+// Created by Anis Boubaker on 2026-11-25.
+//
+
+#ifndef REFUGEETAPE2_ANIMAL_H
+#define REFUGEETAPE2_ANIMAL_H
+
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+
+#define TAILLE_MAX_ESPECE 20
+typedef struct date{
+    int jour;
+    int mois;
+    int annee;
+} Date;
+
+typedef struct animal {
+    int id;
+    char espece[TAILLE_MAX_ESPECE];
+    char *nom;
+    Date date_naiss;
+    double poids;
+    int est_disponible;
+} Animal;
+
+Animal* animal_creer(int id, const char* nom);
+
+void animal_afficher(const Animal* animal);
+
+void animal_liberer(Animal* animal);
+
+#endif //REFUGEETAPE2_ANIMAL_H
