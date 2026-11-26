@@ -4,19 +4,14 @@
 
 
 #include "animal.h"
+#include "refuge.h"
 
 
 
-typedef struct refuge{
-    Animal **animaux; //Tableau de pointeur vers des Animal
-    int nb_animaux;
-    int capacite;
-} Refuge;
 
 
 int main(void) {
     Animal* a1;
-
     a1 = animal_creer(10, "Max");
     strcpy(a1->espece,"Chien");
     a1->date_naiss.jour = 20;
@@ -24,8 +19,16 @@ int main(void) {
     a1->date_naiss.annee = 2022;
     a1->poids = 22;
     a1->est_disponible = 1;
+    //animal_afficher(a1);
 
-    animal_afficher(a1);
+    Refuge* refuge;
+
+    refuge = refuge_creer(10);
+    refuge->animaux[ refuge->nb_animaux ] = a1;
+    refuge->nb_animaux++;
+    refuge_afficher(refuge);
+
+
 
     animal_liberer(a1);
 
