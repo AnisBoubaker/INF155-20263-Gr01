@@ -55,7 +55,39 @@ int animal_sauvegarder(const Animal* animal, FILE* fichier) {
     return 1;
 }
 
-
+Animal* animal_ouvrir(FILE* fichier) {
+    if (fichier==NULL) {
+        return NULL;
+    }
+    //Variables temporaires pour la lecture
+    int id,  dispo;
+    Date date_naiss;
+    double poids;
+    char nom[2000];
+    char espece[2000];
+    int nb_lectures = fscanf(fichier, "%d,%[^,],%[^,],%d/%d/%d,%lf,%d",
+        &id,
+        nom,
+        espece,
+        &date_naiss.jour,
+        &date_naiss.mois,
+        &date_naiss.annee,
+        &poids,
+        &dispo
+        );
+    if (nb_lectures!=8) {
+        return NULL;
+    }
+    Animal* animal_lu = animal_creer(id, nom);
+    if (animal_lu == NULL) {
+        return NULL;
+    }
+    strcpy(animal_lu->espece, espece);
+    animal_lu->date_naiss = date_naiss;
+    animal_lu->poids = poids;
+    animal_lu->est_disponible = dispo;
+    return animal_lu;
+}
 
 
 

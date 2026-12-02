@@ -19,5 +19,6 @@ void refuge_liberer(Refuge* refuge);
 void refuge_afficher(const Refuge* refuge);
 int refuge_ajouter(Refuge* refuge, const Animal* animal);
 int refuge_sauvegarder(const Refuge* refuge, const char *nom_fichier);
+Refuge* refuge_ouvrir(const char* nom_fichier);
 
 #endif //REFUGEETAPE2_REFUGE_H

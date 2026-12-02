@@ -33,4 +33,6 @@ void animal_liberer(Animal* animal);
 
 int animal_sauvegarder(const Animal* animal, FILE* fichier);
 
+Animal* animal_ouvrir(FILE* fichier);
+
 #endif //REFUGEETAPE2_ANIMAL_H

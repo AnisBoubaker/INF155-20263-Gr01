@@ -23,6 +23,9 @@ Refuge* refuge_creer(int capacite_initiale) {
 }
 
 void refuge_liberer(Refuge* refuge) {
+    for (int i=0; i<refuge->nb_animaux; i++) {
+        animal_liberer(refuge->animaux[i]);
+    }
     free(refuge->animaux);
     refuge->animaux = NULL;
     free(refuge);
@@ -85,7 +88,33 @@ int refuge_sauvegarder(const Refuge* refuge, const char *nom_fichier) {
     return 1;
 }
 
-
+Refuge* refuge_ouvrir(const char* nom_fichier) {
+    FILE* fichier = fopen(nom_fichier, "r");
+    if (fichier == NULL) {
+        return NULL;
+    }
+    int nb_animaux = 0;
+    if ( fscanf(fichier, "%d", &nb_animaux) != 1) {
+        fclose(fichier);
+        return NULL;
+    }
+    Refuge *refuge = refuge_creer(nb_animaux);
+    for (int i=0; i<nb_animaux; i++) {
+        Animal* animal_lu = animal_ouvrir(fichier);
+        if (animal_lu == NULL) {
+            fclose(fichier);
+            refuge_liberer(refuge);
+            return NULL;
+        }
+        if (! refuge_ajouter(refuge, animal_lu)) {
+            fclose(fichier);
+            refuge_liberer(refuge);
+            return NULL;
+        }
+    }
+    fclose(fichier);
+    return refuge;
+}
 
 
 
