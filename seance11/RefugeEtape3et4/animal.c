@@ -103,7 +103,7 @@ double** allouer_tableau_nourriture(void) {
 
 //Libère un tableau 2D dynamique
 void liberer_tableau_nourriture(double** tab) {
-    
+
 }
 
 
