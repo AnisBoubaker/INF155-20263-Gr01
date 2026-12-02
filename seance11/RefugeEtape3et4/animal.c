@@ -29,13 +29,20 @@ void animal_liberer(Animal* animal) {
 }
 
 void animal_afficher(const Animal* animal) {
-    printf("[%d] %s (%s), Ne le: %d/%d/%d, %.2lf Kg, %s\n",
+    printf("[%d] %s (%s), Ne le: %d/%d/%d, %.2lf Kg,",
         animal->id,
         animal->nom,
         animal->espece,
         animal->date_naiss.jour, animal->date_naiss.mois, animal->date_naiss.annee,
-        animal->poids,
-        animal->est_disponible?"Disponible":"Non disponible");
+        animal->poids);
+    switch (animal->est_disponible) {
+        case PAS_DISPO: printf("Non disponible");break;
+        case DISPO_IMMEDIATE: printf("Diponible");break;
+        case DISPO_URGENTE: printf("Disponible en urgence");break;
+        case DISPO_2SEMAINES: printf("Disponible dans 2 semaines");break;
+        default: printf("Disponibilite indeterminee");
+    }
+    printf("\n");
 }
 
 int animal_sauvegarder(const Animal* animal, FILE* fichier) {
@@ -89,8 +96,15 @@ Animal* animal_ouvrir(FILE* fichier) {
     return animal_lu;
 }
 
+//Crée un tableau de 12 x 31 de doubles dynamiquement
+double** allouer_tableau_nourriture(void) {
 
+}
 
+//Libère un tableau 2D dynamique
+void liberer_tableau_nourriture(double** tab) {
+    
+}
 
 
 
