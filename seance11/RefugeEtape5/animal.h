@@ -30,6 +30,7 @@ typedef struct animal {
     Date date_naiss;
     double poids;
     Disponibilite est_disponible;
+    double **nourriture;
 } Animal;
 
 Animal* animal_creer(int id, const char* nom);

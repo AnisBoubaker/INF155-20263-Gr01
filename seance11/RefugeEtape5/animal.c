@@ -3,6 +3,10 @@
 //
 #include "animal.h"
 
+//Déclaration des fonctions privées
+static double** allouer_tableau_nourriture(void);
+static void liberer_tableau_nourriture(double** tab);
+
 //Fonction constructeur
 Animal* animal_creer(int id, const char* nom) {
     Animal *animal = NULL;
@@ -18,12 +22,19 @@ Animal* animal_creer(int id, const char* nom) {
     animal->id = id;
     strcpy(animal->nom, nom);
 
+    animal->nourriture = allouer_tableau_nourriture();
+    if (animal->nourriture == NULL) {
+        animal_liberer(animal);
+        return NULL;
+    }
+
     return animal;
 }
 
 void animal_liberer(Animal* animal) {
     free(animal->nom);
     animal->nom = NULL;
+    liberer_tableau_nourriture(animal->nourriture);
     free(animal);
     animal = NULL;
 }
@@ -97,13 +108,36 @@ Animal* animal_ouvrir(FILE* fichier) {
 }
 
 //Crée un tableau de 12 x 31 de doubles dynamiquement
-double** allouer_tableau_nourriture(void) {
-    
+static double** allouer_tableau_nourriture(void) {
+    double** tab2d = NULL;
+    tab2d = (double**)malloc(12*sizeof(double*));
+    if (tab2d==NULL) {
+        return NULL;
+    }
+    for (int i=0; i<12; i++) {
+        //tab2d[i] = (double*)malloc(31*sizeof(double));
+        //Calloc initialise l'espace alloué avec des 0
+        tab2d[i] = (double*)calloc(31, sizeof(double));
+        if (tab2d[i] == NULL) {
+            for (int j=0; j<i; j++) {
+                free(tab2d[j]);
+            }
+            free(tab2d);
+            return NULL;
+        }
+    }
+    return tab2d;
 }
 
 //Libère un tableau 2D dynamique
-void liberer_tableau_nourriture(double** tab) {
-    
+static void liberer_tableau_nourriture(double** tab) {
+    if (tab == NULL) {
+        return ;
+    }
+    for (int i=0; i<12; i++) {
+        free(tab[i]);
+    }
+    free(tab);
 }
 
 
